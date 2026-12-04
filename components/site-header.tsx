@@ -1,6 +1,6 @@
 import * as React from "react"
 import Image from "@/components/ui/image"
-import { Menu, X, ChevronDown, ChevronRight, Tv, Router, Smartphone, Monitor, LayoutGrid, HardDrive, Zap, Info, Globe } from "lucide-react"
+import { Menu, X, ChevronDown, ChevronRight, Tv, Router, Smartphone, Monitor, LayoutGrid, HardDrive, Zap, Info, Globe, Rss, Newspaper } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const installationLinks = [
@@ -12,6 +12,11 @@ const installationLinks = [
   { title: "Buzz TV Box", href: "/installation-guide/buzztv", icon: Router },
   { title: "Formuler Z/Dreamlink", href: "/installation-guide/formuler", icon: HardDrive },
   { title: "Roku Device", href: "/installation-guide/roku", icon: LayoutGrid },
+]
+
+const assetLinks = [
+  { title: "Blog", href: "/blog", icon: Rss, description: "Guides, comparisons and streaming tips" },
+  { title: "News", href: "/news", icon: Newspaper, description: "Streaming and IPTV industry news" },
 ]
 
 /** `pathname` is the current page path (Next.js read it with usePathname). */
@@ -29,6 +34,8 @@ export function SiteHeader({ pathname }: { pathname: string }) {
     setCurrentHash(window.location.hash)
     return () => window.removeEventListener("hashchange", handleHashChange)
   }, [])
+
+  const isAssetsActive = pathname.startsWith("/blog") || pathname.startsWith("/news")
 
   const isActive = (href: string) => {
     if (href.includes("#")) {
@@ -112,26 +119,51 @@ export function SiteHeader({ pathname }: { pathname: string }) {
               >
                 Pricing
               </a>
-              <a
-                href="/blog"
-                className={cn(
-                  "relative px-4 py-2 text-sm font-medium transition-colors",
-                  isActive("/blog") ? "text-iptv-green after:scale-x-100" : "text-gray-500 hover:text-gray-900 after:scale-x-0 hover:after:scale-x-100",
-                  "after:absolute after:bottom-0 after:left-4 after:right-4 after:h-0.5 after:bg-iptv-green after:transition-transform after:duration-300"
-                )}
+              {/* Assets Dropdown */}
+              <div 
+                className="relative"
+                onMouseEnter={() => handleDropdownEnter('assets')}
+                onMouseLeave={handleDropdownLeave}
               >
-                Blog
-              </a>
-              <a
-                href="/news"
-                className={cn(
-                  "relative px-4 py-2 text-sm font-medium transition-colors",
-                  isActive("/news") ? "text-iptv-green after:scale-x-100" : "text-gray-500 hover:text-gray-900 after:scale-x-0 hover:after:scale-x-100",
-                  "after:absolute after:bottom-0 after:left-4 after:right-4 after:h-0.5 after:bg-iptv-green after:transition-transform after:duration-300"
-                )}
-              >
-                News
-              </a>
+                <button
+                  type="button"
+                  aria-expanded={activeDropdown === 'assets'}
+                  aria-haspopup="true"
+                  className={cn(
+                    "flex items-center gap-1 py-2 pl-5 text-sm font-medium transition-colors focus:outline-none",
+                    isAssetsActive || activeDropdown === 'assets' ? "text-iptv-green after:scale-x-100" : "text-gray-500 hover:text-gray-900 after:scale-x-0 hover:after:scale-x-100",
+                    "after:absolute after:bottom-0 after:left-5 after:right-4 after:h-0.5 after:bg-iptv-green after:transition-transform after:duration-300"
+                  )}
+                >
+                  Assets <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", activeDropdown === 'assets' && "rotate-180")} aria-hidden="true" />
+                </button>
+
+                <div
+                  className={cn(
+                    "absolute top-full left-1/2 mt-2 w-80 -translate-x-1/2 rounded-lg border border-gray-200 bg-white shadow-xl transition-all duration-300 ease-out",
+                    activeDropdown === 'assets' ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
+                  )}
+                >
+                  <div className="p-4 grid grid-cols-1 gap-1">
+                    {assetLinks.map((item) => (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setActiveDropdown(null)}
+                        className="flex items-start gap-3 rounded-md p-3 transition-all duration-200 hover:bg-gray-50 group"
+                      >
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-iptv-green/10 transition-all group-hover:bg-iptv-green/20">
+                          <item.icon className="h-4 w-4 text-iptv-green" />
+                        </div>
+                        <div>
+                          <div className="text-sm font-medium text-gray-900">{item.title}</div>
+                          <div className="mt-0.5 text-xs text-gray-500">{item.description}</div>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
               {/* Installation Dropdown */}
               <div 
@@ -251,24 +283,43 @@ export function SiteHeader({ pathname }: { pathname: string }) {
             >
               Pricing
             </a>
-            <a
-              href="/blog"
-              className={cn(
-                "block rounded-md px-2 py-3 text-sm font-semibold border-b border-gray-100 transition-colors hover:bg-gray-50",
-                pathname.startsWith("/blog") ? "text-iptv-green" : "text-gray-900"
-              )}
-            >
-              Blog
-            </a>
-            <a
-              href="/news"
-              className={cn(
-                "block rounded-md px-2 py-3 text-sm font-semibold border-b border-gray-100 transition-colors hover:bg-gray-50",
-                pathname.startsWith("/news") ? "text-iptv-green" : "text-gray-900"
-              )}
-            >
-              News
-            </a>
+            {/* Mobile Assets Accordion */}
+            <div className="rounded-md py-1 border-b border-gray-100">
+              <button
+                onClick={() => toggleMobileAccordion('assets')}
+                className={cn(
+                  "flex w-full items-center justify-between rounded-md px-2 py-3 text-sm font-semibold transition-colors hover:bg-gray-50",
+                  isAssetsActive ? "text-iptv-green" : "text-gray-900"
+                )}
+              >
+                <span>Assets</span>
+                <ChevronRight className={cn("h-4 w-4 transition-transform duration-300", mobileAccordions.assets && "rotate-90")} />
+              </button>
+
+              <div className={cn(
+                "overflow-hidden transition-all duration-300 ease-in-out",
+                mobileAccordions.assets ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+              )}>
+                <div className="pl-4 mt-2 space-y-1">
+                  {assetLinks.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="flex items-center gap-3 rounded-md px-2 py-2.5 text-sm text-gray-500 hover:bg-gray-50 hover:text-iptv-green"
+                    >
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-iptv-green/10">
+                        <item.icon className="h-4 w-4 text-iptv-green" />
+                      </div>
+                      <span>
+                        <span className={cn("block", pathname.startsWith(item.href) && "text-iptv-green")}>{item.title}</span>
+                        <span className="block text-xs text-gray-400">{item.description}</span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
 
             {/* Mobile Installation Accordion */}
             <div className="rounded-md py-1 border-b border-gray-100">

@@ -14,13 +14,14 @@ export type SitemapSection = (typeof sitemapSections)[number];
 // only when that page's visible content changes — not for design, metadata or
 // code-only changes — so search engines can keep trusting these dates.
 const pageLastModified = {
-  home: "2026-08-17",
+  home: "2026-12-04",
   about: "2026-06-14",
   contact: "2026-08-17",
-  installationGuide: "2026-06-14",
-  // Each device guide got its own page on this date.
-  deviceGuides: "2026-10-18",
-  faq: "2026-05-30",
+  installationGuide: "2026-12-04",
+  // Device guides got their own pages on 2026-10-18; the shared banner and
+  // device picker above each guide last changed on this date.
+  deviceGuides: "2026-12-04",
+  faq: "2026-12-04",
   privacyPolicy: "2026-06-04",
   termsOfService: "2026-06-04",
   refundPolicy: "2026-06-04",

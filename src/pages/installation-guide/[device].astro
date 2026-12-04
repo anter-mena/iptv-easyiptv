@@ -32,14 +32,9 @@ const metadata = buildMetadata({
         ]),
       ]}
     />
-    <InstallationHero
-      eyebrow={`${guide.name} Guide`}
-      title={guide.heading}
-      description={guide.description}
-      ctaLabel="Other Devices"
-    />
+    <InstallationHero />
+    <InstallationDeviceSelection selectedId={guide.slug} />
     {/* Interactive: screenshot/video zoom dialogs. */}
     <InstallationContent slug={guide.slug} client:visible />
-    <InstallationDeviceSelection selectedId={guide.slug} />
   </div>
 </BaseLayout>
