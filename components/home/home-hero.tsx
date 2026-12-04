@@ -1,5 +1,4 @@
-import Link from "next/link"
-import Image from "next/image"
+import Image from "@/components/ui/image"
 import { Marquee } from "@/components/ui/marquee"
 
 export function Hero() {
@@ -23,20 +22,20 @@ export function Hero() {
             </span>
           </p>
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link
+            <a
               href="https://wa.me/212787736166?text=Hello!%20I%20am%20interested%20in%20starting%20a%20*Free%20Trial*%20for%20*Easy%20IPTV*."
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-md bg-iptv-green px-6 py-2.5 text-sm font-bold text-white shadow-xl transition-all hover:scale-105 hover:bg-iptv-green-dark ring-4 ring-iptv-green/20"
             >
               Start Free Trial
-            </Link>
-            <Link
+            </a>
+            <a
               href="#pricing"
               className="rounded-md border border-white/20 bg-white/5 px-6 py-2.5 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-gray-900"
             >
               View Pricing
-            </Link>
+            </a>
           </div>
         </div>
 

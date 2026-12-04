@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { ArrowUpRight, Newspaper } from "lucide-react";
 
 import { formatDate, type ArticleSection, type PostMeta } from "@/lib/content";
@@ -26,25 +25,24 @@ export function PostGrid({
               {empty.title}
             </h2>
             <p className="mb-8 text-sm leading-relaxed text-gray-500">{empty.text}</p>
-            <Link
+            <a
               href={empty.link.href}
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-900 underline decoration-gray-300 underline-offset-4 transition-all hover:decoration-iptv-green hover:text-iptv-green"
             >
               {empty.link.label}
               <ArrowUpRight className="h-4 w-4" />
-            </Link>
+            </a>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (
-              <Link
+              <a
                 key={post.slug}
                 href={`${section.path}/${post.slug}`}
                 className="group flex flex-col overflow-hidden rounded-xl border border-gray-100 bg-gray-50 shadow-sm transition-all hover:border-iptv-green/40 hover:shadow-md"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
                   {post.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={post.image}
                       alt={post.title}
@@ -71,7 +69,7 @@ export function PostGrid({
                     <ArrowUpRight className="ml-auto h-3.5 w-3.5 -translate-x-1 text-gray-400 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
                   </div>
                 </div>
-              </Link>
+              </a>
             ))}
           </div>
         )}

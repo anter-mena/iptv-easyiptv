@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from"react"
 import { Monitor, Star, Plus, Camera, PlayCircle, Video, Store, Zap } from"lucide-react"
 import { cn } from"@/lib/utils"

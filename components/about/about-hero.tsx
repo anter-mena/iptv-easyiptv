@@ -1,4 +1,3 @@
-import Link from "next/link"
 
 export function AboutHero() {
   return (
@@ -32,12 +31,12 @@ export function AboutHero() {
             premium content, and exceptional customer service. Your entertainment, redefined.
           </p>
           <div className="flex justify-center">
-            <Link
+            <a
               href="/contact"
               className="rounded-md bg-iptv-green px-6 py-2.5 text-sm font-bold text-white shadow-xl transition-all hover:scale-105 hover:bg-iptv-green-dark ring-4 ring-iptv-green/20"
             >
               Get In Touch
-            </Link>
+            </a>
           </div>
         </div>
       </div>

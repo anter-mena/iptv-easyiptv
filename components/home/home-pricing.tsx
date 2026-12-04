@@ -1,8 +1,5 @@
-"use client"
-
 import * as React from "react"
-import Link from "next/link"
-import Image from "next/image"
+import Image from "@/components/ui/image"
 import { Check } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { CurrencyFlag } from "@/components/home/currency-flag"
@@ -167,14 +164,14 @@ export function Pricing() {
                     </li>
                   ))}
                 </ul>
-                <Link
+                <a
                   href={`https://wa.me/212787736166?text=${encodeURIComponent(`Hello! I want to subscribe to *Easy IPTV*.\n\n*Plan:* ${plan.name}\n*Devices:* ${connections}\n*Price:* ${formatPrice(plan.price, currency)}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mb-5 block w-full rounded-md bg-iptv-green py-2.5 px-4 text-center text-xs font-bold text-white transition-all hover:bg-iptv-green-dark ring-4 ring-iptv-green/20"
                 >
                   Get Started
-                </Link>
+                </a>
 
                 {/* Device Icons */}
                 <div className="grid grid-cols-4 gap-1 px-1">

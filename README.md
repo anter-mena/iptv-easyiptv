@@ -33,9 +33,9 @@ A simple page where customers can send you messages if they need help.
 
 ### Updating Prices or Features
 If you want to change a price or add a new feature to a plan:
-1.  Go to the folder: `components/home/`
-2.  Open the file: `home-pricing.tsx`
-3.  Look for the lists at the top (like `singlePlans` or `multiplePlans`) and change the text inside the quotes.
+1.  Go to the folder: `lib/`
+2.  Open the file: `pricing.ts`
+3.  Change the numbers in the `PRICES` table (one table per currency: CAD, USD, EUR).
 
 ### Updating Installation Guides
 To change instructions for a specific device:
@@ -51,6 +51,18 @@ Your site is set up to work with **Vercel**.
 1.  **Save your changes**: Whenever you change a file, save it.
 2.  **Push to GitHub**: Use your Git tool to "Commit" and "Push" your changes.
 3.  **Automatic Update**: Vercel will see your changes on GitHub and update your website automatically in about 1-2 minutes.
+
+---
+
+## For Developers
+The site is built with **Astro** (React components as interactive islands, Tailwind CSS) and deployed on Vercel.
+
+*   `npm install` then `npm run dev` — run the site locally.
+*   `npm run build` — production build (output in `.vercel/output`).
+*   `npm run check` / `npm run lint` — type check and lint.
+*   Pages live in `src/pages/`, the shared layout in `src/layouts/base-layout.astro`, blog and news articles in `content/`.
+*   The contact form (`/api/contact`) needs these environment variables on Vercel: `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `CONTACT_FROM`, `CONTACT_TO`.
+*   Node.js 22.23.4 or newer.
 
 ---
 

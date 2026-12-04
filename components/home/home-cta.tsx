@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { Tv, Smartphone, Tablet, Laptop } from "lucide-react"
 
 export function CTA() {
@@ -33,14 +32,14 @@ export function CTA() {
             Start your free trial now - no commitment, no risk.
           </p>
           <div className="mb-10 flex justify-center items-center">
-            <Link
+            <a
               href="https://wa.me/212787736166?text=Hello!%20I%20am%20interested%20in%20starting%20a%20*Free%20Trial*%20for%20*Easy%20IPTV*."
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-md bg-iptv-green px-5 py-2.5 text-sm font-bold text-white shadow-xl transition-all hover:scale-105 hover:bg-iptv-green-dark ring-4 ring-iptv-green/20"
             >
               Get Started Now
-            </Link>
+            </a>
           </div>
           
           <div className="mx-auto grid max-w-lg grid-cols-4 gap-3 md:gap-4">

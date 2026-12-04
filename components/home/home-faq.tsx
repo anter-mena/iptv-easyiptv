@@ -1,7 +1,4 @@
-"use client"
-
 import * as React from "react"
-import Link from "next/link"
 import { Plus, Minus } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -98,9 +95,9 @@ export function FAQ() {
 
         <div className="mt-10 text-center">
           <p className="mb-4 text-sm text-gray-500">Still have questions?</p>
-          <Link href="/contact" className="inline-block rounded-md bg-iptv-green px-5 py-2.5 text-sm font-bold text-white transition-all hover:bg-iptv-green-dark ring-4 ring-iptv-green/20">
+          <a href="/contact" className="inline-block rounded-md bg-iptv-green px-5 py-2.5 text-sm font-bold text-white transition-all hover:bg-iptv-green-dark ring-4 ring-iptv-green/20">
             Contact Support
-          </Link>
+          </a>
         </div>
       </div>
     </section>

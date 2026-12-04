@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from"react"
 import { Clock, Star, Plus, Camera, AlertTriangle, ShieldCheck, Info, PlayCircle, Download, Settings, Smartphone, Video } from"lucide-react"
 import { cn } from"@/lib/utils"

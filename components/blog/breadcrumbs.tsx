@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
 export type Crumb = { label: string; href?: string };
@@ -13,9 +12,9 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
           return (
             <li key={`${item.label}-${i}`} className="flex items-center gap-1.5">
               {item.href && !last ? (
-                <Link href={item.href} className="transition-colors hover:text-iptv-green">
+                <a href={item.href} className="transition-colors hover:text-iptv-green">
                   {item.label}
-                </Link>
+                </a>
               ) : (
                 <span className={last ? "text-gray-600 line-clamp-1 max-w-[220px]" : ""}>
                   {item.label}

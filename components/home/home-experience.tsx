@@ -1,4 +1,4 @@
-import Image from "next/image"
+import Image from "@/components/ui/image"
 import { CheckCircle, Shield } from "lucide-react"
 
 export function Experience() {

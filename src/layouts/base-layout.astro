@@ -1,0 +1,87 @@
+---
+/* Root layout — the Astro version of the Next.js app/layout.tsx: the same
+   <head> metadata, Inter font, site-wide JSON-LD, header, footer, chat button,
+   and the GA4 + Microsoft Clarity snippets. */
+import "@/styles/fonts.css";
+import "@/styles/globals.css";
+
+import { ChatBot } from "@/components/chatbot";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import Head from "@/components/seo/head.astro";
+import type { Metadata, OgImage } from "@/lib/metadata";
+import { SITE_METADATA } from "@/lib/site-metadata";
+
+interface Props {
+  metadata?: Metadata;
+  fileImage?: OgImage & { type: string };
+  /** Images the page preloads (Next.js/React hoisted these into <head>). */
+  preloadImages?: string[];
+  /** The 404 page adds `noindex`, as Next.js did. */
+  notFound?: boolean;
+}
+
+const { metadata, fileImage, preloadImages = [], notFound = false } = Astro.props;
+
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Easy IPTV",
+      url: "https://easyiptv.ca",
+      logo: "https://easyiptv.ca/logo.svg",
+      description:
+        "Premium IPTV streaming service providing thousands of live channels, movies, and TV shows in 4K quality.",
+    },
+    {
+      "@type": "WebSite",
+      name: "Easy IPTV",
+      url: "https://easyiptv.ca",
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" class="h-full antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {!notFound && <link rel="preload" href="/fonts/inter-latin.woff2" as="font" crossorigin="" type="font/woff2" />}
+    <link rel="preload" as="image" href="/logo.svg" />
+    {preloadImages.map((href) => <link rel="preload" href={href} as="image" />)}
+    <link rel="preload" href="https://www.googletagmanager.com/gtag/js?id=G-931ZQHP0C9" as="script" />
+    {notFound && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={SITE_METADATA.themeColor} />
+    <Head metadata={metadata} fileImage={fileImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(siteJsonLd)} />
+  </head>
+  <body class="font-inter-variable relative flex min-h-screen flex-col bg-background font-sans antialiased">
+    <div class="relative flex min-h-screen flex-col">
+      <SiteHeader client:load pathname={Astro.url.pathname} />
+      <main class="flex-1"><slot /></main>
+      <SiteFooter client:visible />
+    </div>
+    <ChatBot client:idle />
+
+    <!-- Google Analytics -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-931ZQHP0C9"></script>
+    <script is:inline id="google-analytics">
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-931ZQHP0C9');
+    </script>
+
+    <!-- Microsoft Clarity -->
+    <script is:inline id="microsoft-clarity">
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "y1r3q32qdo");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+---
+/* Renders page metadata into <head> with the same tags, values and order that
+   the Next.js Metadata API produced for this site. Page metadata is merged
+   over SITE_METADATA the way Next.js merged a page over the root layout:
+   each top-level key (openGraph, twitter, …) replaces the layout's. */
+import type { Metadata, OgImage } from "@/lib/metadata";
+import { SITE_METADATA, absoluteUrl } from "@/lib/site-metadata";
+
+interface Props {
+  metadata?: Metadata;
+  /** File-based social image (Next.js `opengraph-image`), used when the page sets no openGraph/twitter images. */
+  fileImage?: OgImage & { type: string };
+}
+
+const { metadata = {}, fileImage } = Astro.props;
+
+const title =
+  typeof metadata.title === "object" ? metadata.title.absolute : (metadata.title ?? SITE_METADATA.defaultTitle);
+const description = metadata.description ?? SITE_METADATA.description;
+const openGraph: NonNullable<Metadata["openGraph"]> = metadata.openGraph ?? SITE_METADATA.openGraph;
+const twitter: NonNullable<Metadata["twitter"]> = metadata.twitter ?? SITE_METADATA.twitter;
+const canonical = metadata.alternates?.canonical;
+const types = metadata.alternates?.types ?? {};
+
+const ogImages: (OgImage & { type?: string })[] = fileImage
+  ? [fileImage]
+  : (openGraph.images ?? []).map((image) => ({ ...image }));
+const twitterImages: (OgImage & { type?: string })[] = fileImage
+  ? [fileImage]
+  : (twitter.images ?? []).map((image) => (typeof image === "string" ? { url: image } : image));
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={SITE_METADATA.author} />
+<link rel="manifest" href={SITE_METADATA.manifest} />
+{metadata.keywords && metadata.keywords.length > 0 && <meta name="keywords" content={metadata.keywords.join(",")} />}
+<meta name="creator" content={SITE_METADATA.creator} />
+<meta name="robots" content={SITE_METADATA.robots} />
+{canonical && <link rel="canonical" href={absoluteUrl(canonical)} />}
+{Object.entries(types).map(([type, href]) => <link rel="alternate" type={type} href={absoluteUrl(href)} />)}
+{openGraph.title && <meta property="og:title" content={openGraph.title} />}
+{openGraph.description && <meta property="og:description" content={openGraph.description} />}
+{openGraph.url && <meta property="og:url" content={absoluteUrl(openGraph.url)} />}
+{openGraph.siteName && <meta property="og:site_name" content={openGraph.siteName} />}
+{openGraph.locale && <meta property="og:locale" content={openGraph.locale} />}
+{
+  ogImages.map((image) => (
+    <>
+      <meta property="og:image" content={absoluteUrl(image.url)} />
+      {image.type && <meta property="og:image:type" content={image.type} />}
+      {image.width && <meta property="og:image:width" content={String(image.width)} />}
+      {image.height && <meta property="og:image:height" content={String(image.height)} />}
+      {image.alt && <meta property="og:image:alt" content={image.alt} />}
+    </>
+  ))
+}
+{openGraph.type && <meta property="og:type" content={openGraph.type} />}
+{openGraph.publishedTime && <meta property="article:published_time" content={openGraph.publishedTime} />}
+{openGraph.modifiedTime && <meta property="article:modified_time" content={openGraph.modifiedTime} />}
+{openGraph.authors?.map((author) => <meta property="article:author" content={author} />)}
+{twitter.card && <meta name="twitter:card" content={twitter.card} />}
+{twitter.title && <meta name="twitter:title" content={twitter.title} />}
+{twitter.description && <meta name="twitter:description" content={twitter.description} />}
+{
+  twitterImages.map((image) => (
+    <>
+      <meta name="twitter:image" content={absoluteUrl(image.url)} />
+      {image.alt && <meta name="twitter:image:alt" content={image.alt} />}
+      {image.type && <meta name="twitter:image:type" content={image.type} />}
+      {image.width && <meta name="twitter:image:width" content={String(image.width)} />}
+      {image.height && <meta name="twitter:image:height" content={String(image.height)} />}
+    </>
+  ))
+}
+<link rel="icon" href="/favicon.ico?favicon.0g7eqtfn_zxv2.ico" sizes="256x256" type="image/x-icon" />
+<link rel="icon" href="/icon.png?icon.0nacjjwh44j9p.png" sizes="48x48" type="image/png" />

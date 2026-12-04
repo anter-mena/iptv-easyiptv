@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useState } from "react";
 import { List } from "lucide-react";
 import type { TocItem } from "@/lib/toc";

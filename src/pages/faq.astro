@@ -1,0 +1,44 @@
+---
+import BaseLayout from "@/src/layouts/base-layout.astro";
+import { FaqAccordion } from "@/components/faq/faq-accordion";
+import { faqs } from "@/components/home/home-faq";
+import { InstallationCta } from "@/components/installation/installation-cta";
+import { PageHero } from "@/components/ui/page-hero";
+import { buildMetadata } from "@/lib/seo";
+
+const metadata = buildMetadata({
+  title: "IPTV FAQ: Installation, Billing & Devices",
+  description:
+    "Have questions about Easy IPTV? Read our comprehensive FAQ for answers regarding installation, billing, subscriptions, and supported devices.",
+  path: "/faq",
+});
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout metadata={metadata}>
+  <div class="flex-1 bg-white">
+    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+    <PageHero subtitle="Knowledge Base" title="FAQ" description="Frequently asked questions about our IPTV service." />
+
+    <section class="bg-white py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <FaqAccordion client:visible />
+
+        {/* CTA Component */}
+        <InstallationCta subtitle="Still have questions?" title="Contact Support" buttonText="Reach Out" />
+      </div>
+    </section>
+  </div>
+</BaseLayout>

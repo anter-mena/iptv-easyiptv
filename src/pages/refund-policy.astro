@@ -1,0 +1,16 @@
+---
+import BaseLayout from "@/src/layouts/base-layout.astro";
+import { RefundPolicy } from "@/components/legal/refund-policy";
+import { buildMetadata } from "@/lib/seo";
+
+const metadata = buildMetadata({
+  title: "Refund Policy",
+  description:
+    "Read our detailed Refund Policy to understand the conditions under which refunds are issued for Easy IPTV streaming services and subscriptions.",
+  path: "/refund-policy",
+});
+---
+
+<BaseLayout metadata={metadata}>
+  <RefundPolicy />
+</BaseLayout>

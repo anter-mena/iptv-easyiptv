@@ -1,9 +1,5 @@
-"use client"
-
 import * as React from "react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import Image from "next/image"
+import Image from "@/components/ui/image"
 import { Menu, X, ChevronDown, ChevronRight, Tv, Router, Smartphone, Monitor, LayoutGrid, HardDrive, Zap, Info, Globe } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -18,13 +14,13 @@ const installationLinks = [
   { title: "Roku Device", href: "/installation-guide/roku", icon: LayoutGrid },
 ]
 
-export function SiteHeader() {
+/** `pathname` is the current page path (Next.js read it with usePathname). */
+export function SiteHeader({ pathname }: { pathname: string }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false)
   const [activeDropdown, setActiveDropdown] = React.useState<string | null>(null)
   const [mobileAccordions, setMobileAccordions] = React.useState<Record<string, boolean>>({})
-  const pathname = usePathname()
   const [currentHash, setCurrentHash] = React.useState("")
-  const timeoutRef = React.useRef<NodeJS.Timeout | null>(null)
+  const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
 
   React.useEffect(() => {
     const handleHashChange = () => setCurrentHash(window.location.hash)
@@ -90,7 +86,7 @@ export function SiteHeader() {
         <div className="flex h-14 items-center justify-between md:h-16">
           
           <div className="flex w-32 shrink-0 items-center gap-2 md:w-40">
-            <Link href="/" className="flex items-center">
+            <a href="/" className="flex items-center">
               <Image 
                 src="/logo.svg" 
                 alt="Easy IPTV" 
@@ -100,13 +96,13 @@ export function SiteHeader() {
                 style={{ width: 'auto' }}
                 priority
               />
-            </Link>
+            </a>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden flex-1 items-center justify-center lg:flex">
             <div className="flex items-center gap-6">
-              <Link
+              <a
                 href="/#pricing"
                 className={cn(
                   "relative px-4 py-2 text-sm font-medium transition-colors",
@@ -115,8 +111,8 @@ export function SiteHeader() {
                 )}
               >
                 Pricing
-              </Link>
-              <Link
+              </a>
+              <a
                 href="/blog"
                 className={cn(
                   "relative px-4 py-2 text-sm font-medium transition-colors",
@@ -125,8 +121,8 @@ export function SiteHeader() {
                 )}
               >
                 Blog
-              </Link>
-              <Link
+              </a>
+              <a
                 href="/news"
                 className={cn(
                   "relative px-4 py-2 text-sm font-medium transition-colors",
@@ -135,7 +131,7 @@ export function SiteHeader() {
                 )}
               >
                 News
-              </Link>
+              </a>
 
               {/* Installation Dropdown */}
               <div 
@@ -182,7 +178,7 @@ export function SiteHeader() {
                 </div>
               </div>
 
-              <Link
+              <a
                 href="/about"
                 className={cn(
                   "relative px-4 py-2 text-sm font-medium transition-colors",
@@ -191,8 +187,8 @@ export function SiteHeader() {
                 )}
               >
                 About
-              </Link>
-              <Link
+              </a>
+              <a
                 href="/contact"
                 className={cn(
                   "relative px-4 py-2 text-sm font-medium transition-colors",
@@ -201,19 +197,19 @@ export function SiteHeader() {
                 )}
               >
                 Contact
-              </Link>
+              </a>
             </div>
           </nav>
 
           <div className="flex w-32 items-center justify-end gap-4 md:w-40">
-            <Link
+            <a
               href="https://wa.me/212787736166?text=Hello!%20I%20am%20interested%20in%20starting%20a%20*Free%20Trial*%20for%20*Easy%20IPTV*."
               target="_blank"
               rel="noopener noreferrer"
               className="hidden rounded-md bg-iptv-green px-4 py-2 text-sm font-medium text-white ring-2 ring-iptv-green/20 transition-all hover:bg-iptv-green-dark hover:scale-105 active:scale-95 lg:inline-flex"
             >
               Start Free Trial
-            </Link>
+            </a>
             
             {/* Mobile Menu Toggle */}
             <button
@@ -246,7 +242,7 @@ export function SiteHeader() {
       >
         <nav className="max-h-[90vh] overflow-y-auto overscroll-contain p-4">
           <div className="space-y-1">
-            <Link
+            <a
               href="/#pricing"
               className={cn(
                 "block rounded-md px-2 py-3 text-sm font-semibold border-b border-gray-100 transition-colors hover:bg-gray-50",
@@ -254,8 +250,8 @@ export function SiteHeader() {
               )}
             >
               Pricing
-            </Link>
-            <Link
+            </a>
+            <a
               href="/blog"
               className={cn(
                 "block rounded-md px-2 py-3 text-sm font-semibold border-b border-gray-100 transition-colors hover:bg-gray-50",
@@ -263,8 +259,8 @@ export function SiteHeader() {
               )}
             >
               Blog
-            </Link>
-            <Link
+            </a>
+            <a
               href="/news"
               className={cn(
                 "block rounded-md px-2 py-3 text-sm font-semibold border-b border-gray-100 transition-colors hover:bg-gray-50",
@@ -272,7 +268,7 @@ export function SiteHeader() {
               )}
             >
               News
-            </Link>
+            </a>
 
             {/* Mobile Installation Accordion */}
             <div className="rounded-md py-1 border-b border-gray-100">
@@ -309,7 +305,7 @@ export function SiteHeader() {
               </div>
             </div>
 
-            <Link
+            <a
               href="/about"
               className={cn(
                 "block rounded-md px-2 py-3 text-sm font-semibold transition-colors hover:bg-gray-50",
@@ -317,8 +313,8 @@ export function SiteHeader() {
               )}
             >
               About
-            </Link>
-            <Link
+            </a>
+            <a
               href="/contact"
               className={cn(
                 "block rounded-md px-2 py-3 text-sm font-semibold border-t border-gray-100 transition-colors hover:bg-gray-50",
@@ -326,17 +322,17 @@ export function SiteHeader() {
               )}
             >
               Contact
-            </Link>
+            </a>
 
             <div className="pt-4 border-t border-gray-100">
-              <Link
+              <a
                 href="https://wa.me/212787736166?text=Hello!%20I%20am%20interested%20in%20starting%20a%20*Free%20Trial*%20for%20*Easy%20IPTV*."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block w-full rounded-md bg-iptv-green px-6 py-3 text-center text-sm font-medium text-white ring-2 ring-iptv-green/20 transition-all hover:bg-iptv-green-dark hover:scale-[1.02] active:scale-95"
               >
                 Start Free Trial
-              </Link>
+              </a>
             </div>
           </div>
         </nav>

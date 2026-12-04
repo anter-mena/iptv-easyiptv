@@ -1,0 +1,82 @@
+---
+import { ArrowRight } from "lucide-react";
+
+import BaseLayout from "@/src/layouts/base-layout.astro";
+import { InstallationDeviceSelection } from "@/components/installation/installation-device-selection";
+import { InstallationHashRedirect } from "@/components/installation/installation-hash-redirect";
+import { InstallationHero } from "@/components/installation/installation-hero";
+import { JsonLd } from "@/components/seo/json-ld";
+import { DEVICE_GUIDES, GUIDES_PATH, deviceGuideHref } from "@/lib/installation-guides";
+import { BASE_URL, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+
+const metadata = buildMetadata({
+  title: "IPTV Setup Guides: Firestick, Smart TV, Android",
+  description:
+    "Learn how to install and set up Easy IPTV on your Firestick, Android TV, Smart TV, Apple devices and more. Step-by-step tutorials included.",
+  path: GUIDES_PATH,
+});
+
+const guidesListJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: DEVICE_GUIDES.map((guide, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: guide.heading,
+    url: `${BASE_URL}${deviceGuideHref(guide.slug)}`,
+  })),
+};
+---
+
+<BaseLayout metadata={metadata}>
+  <div class="flex-1">
+    <JsonLd
+      data={[
+        breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Installation Guide", path: GUIDES_PATH },
+        ]),
+        guidesListJsonLd,
+      ]}
+    />
+    <InstallationHashRedirect client:load />
+    <InstallationHero
+      title="Installation Guide"
+      description="Easy step-by-step installation instructions for all your devices. Get up and streaming in minutes with our comprehensive setup guides."
+    />
+    <InstallationDeviceSelection />
+
+    <section aria-labelledby="all-guides" class="bg-white px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-4xl">
+        <h2 id="all-guides" class="text-2xl font-bold uppercase tracking-tight text-gray-900 md:text-3xl">
+          All setup <span class="text-iptv-green">guides</span>
+        </h2>
+        <p class="mt-3 text-gray-600">
+          Not sure which one you need? Start with the device you watch TV on most. Your Easy IPTV
+          login works on every guide, so you can add more devices later.
+        </p>
+        <ul class="mt-8 divide-y divide-gray-200 border-y border-gray-200">
+          {
+            DEVICE_GUIDES.map((guide) => (
+              <li>
+                <a
+                  href={deviceGuideHref(guide.slug)}
+                  class="group flex items-start justify-between gap-6 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-iptv-green"
+                >
+                  <span>
+                    <span class="font-semibold text-gray-900 group-hover:text-iptv-green-dark">{guide.heading}</span>
+                    <span class="mt-1 block text-sm text-gray-600">{guide.description}</span>
+                  </span>
+                  <ArrowRight
+                    className="mt-1 size-4 shrink-0 text-gray-400 transition-transform group-hover:translate-x-1 group-hover:text-iptv-green motion-reduce:transition-none"
+                    aria-hidden
+                  />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

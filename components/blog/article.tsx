@@ -1,4 +1,4 @@
-import Link from "next/link";
+import type { ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeSlug from "rehype-slug";
@@ -14,8 +14,23 @@ import { formatDate, type ArticleSection, type Post } from "@/lib/content";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import { extractToc } from "@/lib/toc";
 
-/** Full article page, shared by blog posts and news items. */
-export function Article({ post, section }: { post: Post; section: ArticleSection }) {
+/**
+ * Full article page, shared by blog posts and news items.
+ * `mobileToc` / `sidebarToc` let the Astro page pass the tables of contents in
+ * as hydrated islands (the rest of the article is static HTML); without them
+ * they render here, unhydrated.
+ */
+export function Article({
+  post,
+  section,
+  mobileToc,
+  sidebarToc,
+}: {
+  post: Post;
+  section: ArticleSection;
+  mobileToc?: ReactNode;
+  sidebarToc?: ReactNode;
+}) {
   const { meta, content } = post;
   const path = `${section.path}/${meta.slug}`;
   const toc = extractToc(content);
@@ -71,7 +86,7 @@ export function Article({ post, section }: { post: Post; section: ArticleSection
       <section className="bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-start lg:gap-12 lg:px-8">
           <article className="mx-auto w-full min-w-0 max-w-[760px] lg:mx-0">
-            <TableOfContents items={toc} variant="mobile" />
+            {mobileToc ?? <TableOfContents items={toc} variant="mobile" />}
             <div className="blog-prose prose prose-lg max-w-none">
               {/* rehype-raw lets posts embed HTML (figures, video, iframes);
                   rehype-slug gives headings the ids the table of contents uses. */}
@@ -95,13 +110,13 @@ export function Article({ post, section }: { post: Post; section: ArticleSection
                     <ul className="flex flex-col gap-2.5">
                       {internal.map((link) => (
                         <li key={link.href}>
-                          <Link
+                          <a
                             href={link.href}
                             className="inline-flex items-center gap-1.5 text-sm font-semibold text-iptv-green underline-offset-2 hover:underline"
                           >
                             {link.label}
                             <ArrowUpRight className="h-3.5 w-3.5" />
-                          </Link>
+                          </a>
                         </li>
                       ))}
                     </ul>
@@ -133,25 +148,25 @@ export function Article({ post, section }: { post: Post; section: ArticleSection
 
             {/* Back to the listing */}
             <div className="mt-14 flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:gap-6">
-              <Link
+              <a
                 href={section.path}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-900 underline decoration-gray-300 underline-offset-4 transition-all hover:text-iptv-green hover:decoration-iptv-green"
               >
                 <ArrowUpRight className="h-3.5 w-3.5 rotate-180" />
                 {section.backLabel}
-              </Link>
-              <Link
+              </a>
+              <a
                 href={section.next.href}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-900 underline decoration-gray-300 underline-offset-4 transition-all hover:text-iptv-green hover:decoration-iptv-green"
               >
                 {section.next.label}
                 <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
+              </a>
             </div>
           </article>
 
           <aside className="hidden lg:block sticky top-28 self-start">
-            <TableOfContents items={toc} variant="sidebar" />
+            {sidebarToc ?? <TableOfContents items={toc} variant="sidebar" />}
           </aside>
         </div>
       </section>

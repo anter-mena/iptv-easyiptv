@@ -1,0 +1,16 @@
+---
+import BaseLayout from "@/src/layouts/base-layout.astro";
+import { PrivacyPolicy } from "@/components/legal/privacy-policy";
+import { buildMetadata } from "@/lib/seo";
+
+const metadata = buildMetadata({
+  title: "Privacy Policy",
+  description:
+    "Read the Easy IPTV Privacy Policy to understand how we securely collect, use, and protect your personal data in compliance with GDPR and CCPA regulations.",
+  path: "/privacy-policy",
+});
+---
+
+<BaseLayout metadata={metadata}>
+  <PrivacyPolicy />
+</BaseLayout>

@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from"react"
 import { Tv, Clock, Plus, Camera } from"lucide-react"
 import { cn } from"@/lib/utils"

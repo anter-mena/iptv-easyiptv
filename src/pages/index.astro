@@ -1,0 +1,62 @@
+---
+import BaseLayout from "@/src/layouts/base-layout.astro";
+import { AppFeatures } from "@/components/home/home-app-features";
+import { ContentLibrary } from "@/components/home/home-content-library";
+import { CTA } from "@/components/home/home-cta";
+import { Experience } from "@/components/home/home-experience";
+import { FAQ } from "@/components/home/home-faq";
+import { Features } from "@/components/home/home-features";
+import { Hero } from "@/components/home/home-hero";
+import { HowItWorks } from "@/components/home/home-how-it-works";
+import { Pricing } from "@/components/home/home-pricing";
+import { Reviews } from "@/components/home/home-reviews";
+import { JsonLd } from "@/components/seo/json-ld";
+import { CURRENCIES, priceRange } from "@/lib/pricing";
+import { BASE_URL, buildMetadata } from "@/lib/seo";
+
+const metadata = buildMetadata({
+  title: "Premium IPTV in Canada: Live TV, Sports & VOD",
+  description:
+    "Experience the ultimate IPTV streaming service. Access 20,000+ live TV channels, sports, and 50,000+ VOD movies in 4K quality with no buffering.",
+  path: "/",
+});
+
+// One price range per currency, matching the prices shown in the pricing section.
+const productJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "Easy IPTV Subscription",
+  description: "Premium IPTV subscription featuring thousands of live channels, VOD, movies, and TV shows in 4K/HD.",
+  brand: {
+    "@type": "Brand",
+    name: "Easy IPTV",
+  },
+  offers: CURRENCIES.map((currency) => {
+    const { low, high, count } = priceRange(currency);
+    return {
+      "@type": "AggregateOffer",
+      url: `${BASE_URL}/#pricing`,
+      priceCurrency: currency,
+      lowPrice: low,
+      highPrice: high,
+      offerCount: count,
+      availability: "https://schema.org/InStock",
+    };
+  }),
+};
+---
+
+<BaseLayout metadata={metadata}>
+  <JsonLd data={[productJsonLd]} />
+  <Hero />
+  <Features />
+  <Experience />
+  <Pricing client:visible />
+  <ContentLibrary />
+  <AppFeatures />
+  <HowItWorks />
+  <FAQ client:visible />
+  {/* Hydrate before it scrolls into view: embla centres the slides on mount. */}
+  <Reviews client:visible={{ rootMargin: "600px" }} />
+  <CTA />
+</BaseLayout>

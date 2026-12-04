@@ -1,5 +1,3 @@
-import React from "react"
-import Link from "next/link"
 import { cn } from "@/lib/utils"
 
 interface PageHeroProps {
@@ -53,12 +51,12 @@ export function PageHero({ title, subtitle, description, className }: PageHeroPr
             </p>
           )}
           <div className="flex justify-center">
-            <Link
+            <a
               href="/contact"
               className="rounded-md bg-iptv-green px-6 py-2.5 text-sm font-bold text-white shadow-xl transition-all hover:scale-105 hover:bg-iptv-green-dark ring-4 ring-iptv-green/20"
             >
               Get In Touch
-            </Link>
+            </a>
           </div>
         </div>
       </div>

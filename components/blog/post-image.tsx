@@ -1,8 +1,8 @@
 import type { ComponentProps } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/image"
 
 /**
- * Renders markdown images through next/image (optimized WebP, responsive srcset,
+ * Renders markdown images through the next/image-compatible Image component (optimized WebP, responsive srcset,
  * lazy-loading) at a fixed editorial aspect ratio so no image renders oversized.
  * Used via react-markdown's `components={{ img: PostImage }}`.
  */

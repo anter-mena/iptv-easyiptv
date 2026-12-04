@@ -1,8 +1,5 @@
-"use client"
-
 import * as React from "react"
-import Link from "next/link"
-import Image from "next/image"
+import Image from "@/components/ui/image"
 import { Mail, Clock, ArrowRight, ShieldCheck, Headphones } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -31,7 +28,7 @@ export function SiteFooter() {
           {/* Company Info & Branding */}
           <div className="md:col-span-2 lg:col-span-1">
             <div className="mb-6 text-center md:text-left lg:pr-4">
-              <Link href="/" className="inline-block">
+              <a href="/" className="inline-block">
                 <Image 
                   src="/logo-footer.svg" 
                   alt="Easy IPTV" 
@@ -40,7 +37,7 @@ export function SiteFooter() {
                   className="mb-4 h-12 w-auto md:h-14" 
                   style={{ width: 'auto' }}
                 />
-              </Link>
+              </a>
               <p className="text-sm leading-relaxed text-gray-400">
                 Premium streaming experience with thousands of channels, movies, and shows. Your entertainment, everywhere.
               </p>
@@ -138,12 +135,12 @@ export function SiteFooter() {
                 { name: "Contact Support", href: "/contact" },
               ].map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="group relative flex items-center justify-center lg:justify-start text-sm text-gray-400 transition-colors hover:text-iptv-green">
+                  <a href={link.href} className="group relative flex items-center justify-center lg:justify-start text-sm text-gray-400 transition-colors hover:text-iptv-green">
                     <span className="relative pb-0.5 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-iptv-green after:transition-all group-hover:after:w-full">
                       {link.name}
                     </span>
                     <ArrowRight className="ml-1 h-3 w-3 translate-x-[-4px] opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -162,12 +159,12 @@ export function SiteFooter() {
                 { name: "General Disclaimer", href: "/general-disclaimer" },
               ].map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="group relative flex items-center justify-center lg:justify-start text-sm text-gray-400 transition-colors hover:text-iptv-green">
+                  <a href={link.href} className="group relative flex items-center justify-center lg:justify-start text-sm text-gray-400 transition-colors hover:text-iptv-green">
                     <span className="relative pb-0.5 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-iptv-green after:transition-all group-hover:after:w-full">
                       {link.name}
                     </span>
                     <ArrowRight className="ml-1 h-3 w-3 translate-x-[-4px] opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -276,12 +273,12 @@ export function SiteFooter() {
 
             {/* Legal Links */}
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 py-4 lg:py-0">
-              <Link href="/privacy-policy" className="text-sm text-gray-400 transition-colors hover:text-iptv-green">
+              <a href="/privacy-policy" className="text-sm text-gray-400 transition-colors hover:text-iptv-green">
                 Privacy Policy
-              </Link>
-              <Link href="/terms-of-service" className="text-sm text-gray-400 transition-colors hover:text-iptv-green">
+              </a>
+              <a href="/terms-of-service" className="text-sm text-gray-400 transition-colors hover:text-iptv-green">
                 Terms of Service
-              </Link>
+              </a>
             </div>
 
             {/* Copyright */}

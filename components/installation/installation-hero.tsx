@@ -1,4 +1,3 @@
-import Link from "next/link"
 
 interface InstallationHeroProps {
   eyebrow?: string
@@ -45,12 +44,12 @@ export function InstallationHero({
             {description}
           </p>
           <div className="flex justify-center">
-            <Link
+            <a
               href="#devices"
               className="rounded-md bg-iptv-green px-6 py-2.5 text-sm font-bold text-white shadow-xl ring-4 ring-iptv-green/20 transition-all hover:scale-105 hover:bg-iptv-green-dark"
             >
               {ctaLabel}
-            </Link>
+            </a>
           </div>
         </div>
       </div>

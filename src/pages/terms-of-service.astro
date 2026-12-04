@@ -1,0 +1,16 @@
+---
+import BaseLayout from "@/src/layouts/base-layout.astro";
+import { TermsOfService } from "@/components/legal/terms-of-service";
+import { buildMetadata } from "@/lib/seo";
+
+const metadata = buildMetadata({
+  title: "Terms of Service",
+  description:
+    "Review the Easy IPTV Terms of Service. Discover the rules, usage guidelines, and legal agreements for accessing our premium live TV streaming platform.",
+  path: "/terms-of-service",
+});
+---
+
+<BaseLayout metadata={metadata}>
+  <TermsOfService />
+</BaseLayout>

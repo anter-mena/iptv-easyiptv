@@ -1,0 +1,16 @@
+---
+import BaseLayout from "@/src/layouts/base-layout.astro";
+import { GeneralDisclaimer } from "@/components/legal/general-disclaimer";
+import { buildMetadata } from "@/lib/seo";
+
+const metadata = buildMetadata({
+  title: "General Disclaimer",
+  description:
+    "Read our General Disclaimer regarding the use of Easy IPTV services, content availability, and limitations of liability for our streaming platform.",
+  path: "/general-disclaimer",
+});
+---
+
+<BaseLayout metadata={metadata}>
+  <GeneralDisclaimer />
+</BaseLayout>

@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { 
  Tv, 
  Monitor, 
@@ -49,7 +48,7 @@ export function InstallationDeviceSelection({ selectedId }: DeviceSelectionProps
 
  <div className="grid gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
  {devices.map((device) => (
- <Link
+ <a
  key={device.id}
  href={deviceGuideHref(device.id)}
  aria-current={selectedId === device.id ? "page" : undefined}
@@ -96,7 +95,7 @@ export function InstallationDeviceSelection({ selectedId }: DeviceSelectionProps
  {device.subtitle}
  </p>
  </div>
- </Link>
+ </a>
  ))}
  </div>
  </div>

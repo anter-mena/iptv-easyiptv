@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from"react"
 import { Ban, AlertCircle, Tv, Router, Plus } from"lucide-react"
 import { cn } from"@/lib/utils"

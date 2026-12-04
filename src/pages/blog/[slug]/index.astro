@@ -1,0 +1,47 @@
+---
+import type { GetStaticPaths } from "astro";
+
+import BaseLayout from "@/src/layouts/base-layout.astro";
+import { Article } from "@/components/blog/article";
+import { TableOfContents } from "@/components/blog/table-of-contents";
+import { BLOG_SECTION, getAllPosts, getPost } from "@/lib/blog";
+import type { Metadata } from "@/lib/metadata";
+import { buildMetadata } from "@/lib/seo";
+import { articleOgImage } from "@/lib/site-metadata";
+import { extractToc } from "@/lib/toc";
+
+// Only entries that exist at build time get a page; anything else is a 404.
+export const getStaticPaths = (() =>
+  getAllPosts().map((item) => ({ params: { slug: item.slug } }))) satisfies GetStaticPaths;
+
+const { slug } = Astro.params;
+const post = getPost(slug)!;
+
+const base = buildMetadata({
+  title: post.meta.title,
+  description: post.meta.description,
+  path: `${BLOG_SECTION.path}/${slug}`,
+  keywords: post.meta.keywords.length > 0 ? post.meta.keywords : undefined,
+  // Share this entry's own opengraph-image, not the site-wide default.
+  defaultImage: false,
+});
+
+const metadata: Metadata = {
+  ...base,
+  openGraph: {
+    ...base.openGraph,
+    type: "article",
+    publishedTime: post.meta.date,
+    modifiedTime: post.meta.updated,
+    authors: [post.meta.author],
+  },
+};
+const toc = extractToc(post.content);
+---
+
+<BaseLayout metadata={metadata} fileImage={articleOgImage("blog", slug)}>
+  <Article post={post} section={BLOG_SECTION}>
+    <TableOfContents slot="mobileToc" items={toc} variant="mobile" client:visible />
+    <TableOfContents slot="sidebarToc" items={toc} variant="sidebar" client:visible />
+  </Article>
+</BaseLayout>

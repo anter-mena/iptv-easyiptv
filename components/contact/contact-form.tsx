@@ -1,5 +1,3 @@
-"use client"
-
 /* Contact form.
 
    Submission logic is UNIFIED across the network: same lib/contact.ts helper,
