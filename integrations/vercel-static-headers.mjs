@@ -4,6 +4,8 @@
 //   - /blog|news/<slug>/opengraph-image (no extension) → Content-Type: image/png
 //   - /blog|news/feed.xml → RSS Content-Type and the 1-hour Cache-Control the
 //     feed route set (lib/rss.ts)
+//   - <path>/index.html → 308 to <path> (the clean URL), so the built files are
+//     not reachable as duplicate pages; Vercel keeps the query string
 import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
@@ -62,12 +64,17 @@ function patchConfigJson() {
           headers: { "cache-control": RSS_CACHE },
           continue: true,
         };
+        const indexHtmlRedirect = {
+          src: "^/(?:(.*)/)?index\\.html$",
+          headers: { Location: "/$1" },
+          status: 308,
+        };
         const filesystem = config.routes.findIndex((route) => route.handle === "filesystem");
-        config.routes.splice(filesystem, 0, feedHeaders);
+        config.routes.splice(filesystem, 0, indexHtmlRedirect, feedHeaders);
         config.overrides = overrides;
 
         writeFileSync(configPath, JSON.stringify(config, null, "\t"));
-        logger.info(`Added ${Object.keys(overrides).length} content-type overrides and feed cache headers.`);
+        logger.info(`Added ${Object.keys(overrides).length} content-type overrides, feed cache headers and the index.html redirect.`);
       },
     },
   };

@@ -23,7 +23,8 @@ Vercel behind Cloudflare; pushing `main` deploys production.
   `lib/news.ts`, `lib/toc.ts`, `lib/og.tsx` — content, SEO, feeds, sitemaps, OG images.
 - `content/blog`, `content/news` — MDX articles (see `content/AUTHORING.md`).
 - `integrations/vercel-static-headers.mjs` — sets OG image / RSS content types and the
-  feed cache headers in `.vercel/output/config.json` after the build.
+  feed cache headers, and 308-redirects `*/index.html` to the clean URL, in
+  `.vercel/output/config.json` after the build.
 
 ## Rules
 
