@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths } from "astro";
+
+import NewsHub from "@/components/blog/news-hub.astro";
+import { getAllNews } from "@/lib/news";
+import { POSTS_PER_PAGE } from "@/lib/pagination";
+
+// Pages 2+ only: page 1 is /news itself, and /news/page/1 308-redirects there
+// (integrations/vercel-static-headers.mjs). Pages past the last one are 404s.
+export const getStaticPaths = (({ paginate }) =>
+  paginate(getAllNews(), { pageSize: POSTS_PER_PAGE }).filter(
+    (entry) => entry.props.page.currentPage > 1,
+  )) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<NewsHub page={page.currentPage} />

@@ -6,6 +6,7 @@
 //     feed route set (lib/rss.ts)
 //   - <path>/index.html → 308 to <path> (the clean URL), so the built files are
 //     not reachable as duplicate pages; Vercel keeps the query string
+//   - /blog|news/page/1 → 308 to /blog|news: page 1 of a hub is the hub itself
 import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
@@ -69,12 +70,17 @@ function patchConfigJson() {
           headers: { Location: "/$1" },
           status: 308,
         };
+        const firstPageRedirect = {
+          src: `^/(${SECTIONS.join("|")})/page/1$`,
+          headers: { Location: "/$1" },
+          status: 308,
+        };
         const filesystem = config.routes.findIndex((route) => route.handle === "filesystem");
-        config.routes.splice(filesystem, 0, indexHtmlRedirect, feedHeaders);
+        config.routes.splice(filesystem, 0, indexHtmlRedirect, firstPageRedirect, feedHeaders);
         config.overrides = overrides;
 
         writeFileSync(configPath, JSON.stringify(config, null, "\t"));
-        logger.info(`Added ${Object.keys(overrides).length} content-type overrides, feed cache headers and the index.html redirect.`);
+        logger.info(`Added ${Object.keys(overrides).length} content-type overrides, feed cache headers, the index.html redirect and the page-1 redirect.`);
       },
     },
   };

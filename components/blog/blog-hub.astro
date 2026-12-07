@@ -1,0 +1,74 @@
+---
+import BaseLayout from "@/src/layouts/base-layout.astro";
+import { BLOG_EMPTY_TITLE } from "@/components/blog/listing-empty";
+import { PostGrid } from "@/components/blog/post-grid";
+import { CTA } from "@/components/home/home-cta";
+import { JsonLd } from "@/components/seo/json-ld";
+import { PageHero } from "@/components/ui/page-hero";
+import { BLOG_DESCRIPTION, BLOG_SECTION, getAllPosts } from "@/lib/blog";
+import type { Metadata } from "@/lib/metadata";
+import { pageCount, pageHref, pageSuffix, postsOnPage, POSTS_PER_PAGE } from "@/lib/pagination";
+import { BASE_URL, breadcrumbJsonLd, buildMetadata, itemListJsonLd } from "@/lib/seo";
+
+interface Props {
+  /** 1 for /blog, 2+ for /blog/page/N. */
+  page: number;
+}
+
+const { page } = Astro.props;
+
+const base = buildMetadata({
+  title: `${BLOG_SECTION.label}${pageSuffix(page)}`,
+  description: `${BLOG_DESCRIPTION}${pageSuffix(page)}`,
+  path: pageHref(BLOG_SECTION, page),
+  keywords: ["iptv blog", "streaming tips", "cord cutting guide", "easy iptv blog"],
+});
+
+const metadata: Metadata = {
+  ...base,
+  alternates: {
+    ...base.alternates,
+    types: { "application/rss+xml": `${BASE_URL}${BLOG_SECTION.path}/feed.xml` },
+  },
+};
+
+const all = getAllPosts();
+const totalPages = pageCount(all.length);
+const posts = postsOnPage(all, page);
+// React preloaded the cover images of the listed posts (plain <img> tags) from <head>.
+const preloadImages = posts.flatMap((post) => (post.image ? [post.image] : []));
+---
+
+<BaseLayout metadata={metadata} preloadImages={preloadImages}>
+  <div class="flex-1 bg-white">
+    <JsonLd
+      data={[
+        breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: BLOG_SECTION.label, path: BLOG_SECTION.path },
+          ...(page > 1 ? [{ name: `Page ${page}`, path: pageHref(BLOG_SECTION, page) }] : []),
+        ]),
+        ...(posts.length > 0 ? [itemListJsonLd(BLOG_SECTION, posts, (page - 1) * POSTS_PER_PAGE + 1)] : []),
+      ]}
+    />
+
+    <PageHero
+      subtitle="Latest News & Updates"
+      title="Our Blog"
+      description="Streaming guides, device setup walkthroughs, and cord-cutting tips from the Easy IPTV team."
+    />
+
+    <PostGrid
+      posts={posts}
+      section={BLOG_SECTION}
+      pagination={{ current: page, total: totalPages }}
+      empty={{
+        title: BLOG_EMPTY_TITLE,
+        text: "We are currently preparing streaming guides, setup tutorials, and IPTV industry news. Check back soon for our first post.",
+        link: { label: "In the meantime, explore our installation guides", href: "/installation-guide" },
+      }}
+    />
+
+    <CTA />
+  </div>
+</BaseLayout>
