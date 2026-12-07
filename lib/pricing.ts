@@ -8,7 +8,11 @@ export type DeviceCount = (typeof DEVICE_COUNTS)[number];
 
 /** Subscription lengths, in the same order as each row in PRICES. */
 export const PLAN_DURATIONS = ["1 Month", "3 Month", "6 Month", "12 Month"] as const;
-export const POPULAR_DURATION: (typeof PLAN_DURATIONS)[number] = "6 Month";
+export type PlanDuration = (typeof PLAN_DURATIONS)[number];
+export const POPULAR_DURATION: PlanDuration = "12 Month";
+
+/** Order the pricing cards are shown in. Prices are still looked up by each plan's position in PLAN_DURATIONS. */
+export const PLAN_DISPLAY_ORDER: readonly PlanDuration[] = ["1 Month", "3 Month", "12 Month", "6 Month"];
 
 type PriceRow = readonly [number, number, number, number];
 

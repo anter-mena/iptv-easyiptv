@@ -7,6 +7,7 @@ import {
   CURRENCIES,
   DEFAULT_CURRENCY,
   DEVICE_COUNTS,
+  PLAN_DISPLAY_ORDER,
   PLAN_DURATIONS,
   POPULAR_DURATION,
   PRICES,
@@ -68,9 +69,9 @@ export function Pricing() {
   const currency = React.useSyncExternalStore(subscribeToCurrency, getCurrency, () => DEFAULT_CURRENCY)
 
   const connections = `${activeTab} ${activeTab === 1 ? "Device" : "Devices"}`
-  const currentPlans = PLAN_DURATIONS.map((name, index) => ({
+  const currentPlans = PLAN_DISPLAY_ORDER.map((name) => ({
     name,
-    price: PRICES[currency][activeTab][index],
+    price: PRICES[currency][activeTab][PLAN_DURATIONS.indexOf(name)],
     popular: name === POPULAR_DURATION,
   }))
 
@@ -153,7 +154,17 @@ export function Pricing() {
                   <p className="text-[10px] font-bold text-iptv-green uppercase tracking-wide">{connections}</p>
                 </div>
                 <div className="mb-4 flex items-center justify-center">
-                  <span className="text-3xl font-bold text-gray-900">{amount}</span>
+                  <span
+                    className={cn(
+                      "font-bold",
+                      // Popular card: one step larger in the darker brand green (4.2:1 on white;
+                      // plain iptv-green is under 3:1). leading-9 keeps the 3xl line height so
+                      // the larger figure doesn't push the rest of the card down.
+                      plan.popular ? "text-4xl leading-9 text-iptv-green-dark" : "text-3xl text-gray-900"
+                    )}
+                  >
+                    {amount}
+                  </span>
                   <span className="ml-1 text-sm font-bold text-gray-500">{symbol}</span>
                 </div>
                 <ul className="mb-6 flex-1 space-y-2.5 text-left">
