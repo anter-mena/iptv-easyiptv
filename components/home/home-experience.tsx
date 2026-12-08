@@ -49,6 +49,7 @@ export function Experience() {
                 src="/assets/image2.png"
                 alt="Easy IPTV Premium Streaming App Interface on Smart TV"
                 fill
+                skeleton={false}
                 className="object-contain"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />

@@ -59,6 +59,7 @@ export function ImageZoom({ src, alt, className, aspectRatio = "video", trigger 
               className="object-contain"
               sizes="90vw"
               priority
+              skeleton={false}
             />
           </div>
           <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">{alt}</p>

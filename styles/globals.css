@@ -308,3 +308,39 @@ html { scroll-behavior: smooth; }
 @media (max-width: 640px) {
   .blog-prose table { display: block; overflow-x: auto; }
 }
+
+/* Loading placeholder for content images (the `skeleton` prop of the shared
+   image component, on by default except for SVGs). It is painted as the <img>
+   element's own background, so it takes exactly the image's box (no layout
+   shift) and the image covers it the moment it decodes: the image itself is
+   never hidden, so LCP is unaffected. Only for images that fill their box
+   (object-cover or intrinsic size); transparent or letterboxed ones opt out.
+   The shimmer runs 10 cycles (~16 s) and then rests on the base colour, so
+   images that loaded long ago don't keep repainting. */
+:root {
+  /* Light grey, as the site's other placeholders (bg-gray-100). */
+  --img-skeleton-base: var(--color-gray-200);
+  --img-skeleton-shine: var(--color-gray-100);
+}
+
+@layer components {
+  .img-skeleton {
+    background-color: var(--img-skeleton-base);
+    background-image: linear-gradient(100deg, transparent 30%, var(--img-skeleton-shine) 50%, transparent 70%);
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: img-skeleton-shimmer 1.6s ease-in-out 10;
+  }
+
+  @keyframes img-skeleton-shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .img-skeleton {
+      animation: none;
+      background-image: none;
+    }
+  }
+}

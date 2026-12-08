@@ -50,7 +50,7 @@ export function PostGrid({
                       <img
                         src={post.image}
                         alt={post.title}
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        className="img-skeleton absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                     ) : (
                       <div className="absolute inset-0 bg-gradient-to-br from-iptv-green/20 via-iptv-green/5 to-transparent" />

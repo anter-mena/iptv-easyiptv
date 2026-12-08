@@ -1,6 +1,7 @@
 import type { CSSProperties, ImgHTMLAttributes } from "react"
 
 import { IMAGE_CONFIG } from "@/lib/image-config.mjs"
+import { cn } from "@/lib/utils"
 
 /**
  * Drop-in replacement for the next/image component this site used: the same
@@ -11,6 +12,10 @@ import { IMAGE_CONFIG } from "@/lib/image-config.mjs"
  *
  * SVGs are served as-is (next/image never optimized SVG). `priority` images are
  * preloaded from the page <head> (see layouts/base-layout.astro), not here.
+ *
+ * Raster images get a loading skeleton (.img-skeleton in styles/globals.css)
+ * painted behind them. Pass `skeleton={false}` for images that don't cover
+ * their whole box (object-contain, transparency), where it would show around them.
  */
 type ImageProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "loading"> & {
   src: string
@@ -22,6 +27,8 @@ type ImageProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "h
   priority?: boolean
   loading?: "lazy" | "eager"
   quality?: number
+  /** Loading placeholder behind the image; defaults to on for everything but SVGs. */
+  skeleton?: boolean
 }
 
 const QUALITY = 75
@@ -96,8 +103,10 @@ export default function Image({
   className,
   style,
   decoding = "async",
+  skeleton,
   ...rest
 }: ImageProps) {
+  const showSkeleton = skeleton ?? !src.split("?", 1)[0].endsWith(".svg")
   const isLazy = !priority && (loading === "lazy" || typeof loading === "undefined")
   const imgStyle: CSSProperties = Object.assign(
     fill
@@ -117,7 +126,7 @@ export default function Image({
       height={fill ? undefined : height}
       decoding={decoding}
       data-nimg={fill ? "fill" : "1"}
-      className={className}
+      className={showSkeleton ? cn("img-skeleton", className) : className}
       style={imgStyle}
       sizes={attrs.sizes}
       srcSet={attrs.srcSet}

@@ -92,6 +92,7 @@ const ReviewCard = ({ img, id, isActive }: { img: string; id: number; isActive: 
           src={img}
           alt={`Customer Review ${id}`}
           fill
+          skeleton={false}
           className={cn(
             "object-contain transition-all duration-700",
             isActive ? "grayscale-0 opacity-100" : "grayscale opacity-80"
