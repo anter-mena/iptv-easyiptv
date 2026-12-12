@@ -6,11 +6,12 @@ import { CTA } from "@/components/home/home-cta";
 import { Experience } from "@/components/home/home-experience";
 import { FAQ } from "@/components/home/home-faq";
 import { Features } from "@/components/home/home-features";
-import { Hero } from "@/components/home/home-hero";
+import { HERO_IMAGE, Hero } from "@/components/home/home-hero";
 import { HowItWorks } from "@/components/home/home-how-it-works";
 import { Pricing } from "@/components/home/home-pricing";
 import { Reviews } from "@/components/home/home-reviews";
 import { JsonLd } from "@/components/seo/json-ld";
+import { imagePreload } from "@/components/ui/image";
 import { CURRENCIES, priceRange } from "@/lib/pricing";
 import { BASE_URL, buildMetadata } from "@/lib/seo";
 
@@ -46,7 +47,7 @@ const productJsonLd = {
 };
 ---
 
-<BaseLayout metadata={metadata}>
+<BaseLayout metadata={metadata} preloadImages={[imagePreload(HERO_IMAGE)]}>
   <JsonLd data={[productJsonLd]} />
   <Hero />
   <Features />

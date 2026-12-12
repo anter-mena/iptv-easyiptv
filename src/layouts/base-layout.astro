@@ -9,14 +9,18 @@ import { ChatBot } from "@/components/chatbot";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import Head from "@/components/seo/head.astro";
+import type { ImagePreload } from "@/components/ui/image";
 import type { Metadata, OgImage } from "@/lib/metadata";
 import { SITE_METADATA } from "@/lib/site-metadata";
 
 interface Props {
   metadata?: Metadata;
   fileImage?: OgImage & { type: string };
-  /** Images the page preloads (Next.js/React hoisted these into <head>). */
-  preloadImages?: string[];
+  /**
+   * Images the page preloads. Pass the LCP image only, built with imagePreload()
+   * from components/ui/image so the preload matches the srcset the <img> uses.
+   */
+  preloadImages?: ImagePreload[];
   /** The 404 page adds `noindex`, as Next.js did. */
   notFound?: boolean;
 }
@@ -50,7 +54,9 @@ const siteJsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {!notFound && <link rel="preload" href="/fonts/inter-latin.woff2" as="font" crossorigin="" type="font/woff2" />}
     <link rel="preload" as="image" href="/logo.svg" />
-    {preloadImages.map((href) => <link rel="preload" href={href} as="image" />)}
+    {preloadImages.map((image) => (
+      <link rel="preload" as="image" href={image.href} imagesrcset={image.srcSet} imagesizes={image.sizes} fetchpriority="high" />
+    ))}
     <link rel="preload" href="https://www.googletagmanager.com/gtag/js?id=G-931ZQHP0C9" as="script" />
     {notFound && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content={SITE_METADATA.themeColor} />

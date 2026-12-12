@@ -2,7 +2,14 @@ import type { ReactNode } from "react";
 import { ArrowUpRight, Newspaper } from "lucide-react";
 
 import { Pagination } from "@/components/blog/pagination";
+import Image from "@/components/ui/image";
 import { formatDate, type ArticleSection, type PostMeta } from "@/lib/content";
+
+/**
+ * Rendered width of a cover in the 1/2/3/4-column grid: 286px in the 1280px
+ * container at xl, about a third / half / the full viewport below that.
+ */
+export const COVER_SIZES = "(min-width: 1280px) 286px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
 
 /** Article grid for the blog and news listing pages, with pagination and an empty state. */
 export function PostGrid({
@@ -39,7 +46,7 @@ export function PostGrid({
         ) : (
           <>
             <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {posts.map((post) => (
+              {posts.map((post, index) => (
                 <a
                   key={post.slug}
                   href={`${section.path}/${post.slug}`}
@@ -47,10 +54,17 @@ export function PostGrid({
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
                     {post.image ? (
-                      <img
+                      // The first cover is the page's LCP image: loaded eagerly at high
+                      // priority (and preloaded by the hub page); the rest lazy-load.
+                      <Image
                         src={post.image}
                         alt={post.title}
-                        className="img-skeleton absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        fill
+                        sizes={COVER_SIZES}
+                        priority={index === 0}
+                        preloaded={index === 0}
+                        fetchPriority={index === 0 ? "high" : undefined}
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                     ) : (
                       <div className="absolute inset-0 bg-gradient-to-br from-iptv-green/20 via-iptv-green/5 to-transparent" />

@@ -240,18 +240,6 @@ html { scroll-behavior: smooth; }
       );
   }
 
-  .hero-bg {
-    background-image: linear-gradient(
-        135deg,
-        rgba(0, 0, 0, 0.7) 0%,
-        rgba(0, 0, 0, 0.9) 100%
-      ),
-      url("/assets/bg.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-  }
-
   @keyframes fadeInUp {
     from {
       opacity: 0;
@@ -324,6 +312,14 @@ html { scroll-behavior: smooth; }
 }
 
 @layer components {
+  /* Inner-page banner: one height on every inner page (not the home hero, not
+     posts). 50vh is the tallest existing banner (Blog, News, About, FAQ, legal);
+     Contact and the installation guides were 45vh. Content stays vertically
+     centred (the sections are flex + items-center) and can grow past it. */
+  .page-banner {
+    min-height: 50vh;
+  }
+
   .img-skeleton {
     background-color: var(--img-skeleton-base);
     background-image: linear-gradient(100deg, transparent 30%, var(--img-skeleton-shine) 50%, transparent 70%);

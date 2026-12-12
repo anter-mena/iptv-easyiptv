@@ -1,9 +1,28 @@
 import Image from "@/components/ui/image"
 import { Marquee } from "@/components/ui/marquee"
 
+/** The hero photo, shared with the preload in src/pages/index.astro. */
+export const HERO_IMAGE = { src: "/assets/bg.jpg", sizes: "100vw", quality: 60 }
+
 export function Hero() {
   return (
-    <section className="hero-bg relative flex min-h-screen items-center justify-center overflow-hidden text-white">
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden text-white">
+      {/* Was a CSS background (.hero-bg): now an optimized, preloaded <img> at high
+          priority under the same dark gradient, so it's found early and resized. */}
+      <div aria-hidden className="absolute inset-0">
+        <Image
+          src={HERO_IMAGE.src}
+          alt=""
+          fill
+          priority
+          preloaded
+          fetchPriority="high"
+          sizes={HERO_IMAGE.sizes}
+          quality={HERO_IMAGE.quality}
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(0,0,0,0.7)_0%,rgba(0,0,0,0.9)_100%)]" />
+      </div>
       <div className="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
         <div className="animate-fade-up">
           <h1 className="mx-auto mb-4 max-w-[280px] text-3xl font-black leading-tight sm:max-w-none sm:text-3xl md:text-6xl lg:text-7xl uppercase tracking-tight [text-shadow:_0_1px_20px_rgb(0_0_0_/_60%)]">

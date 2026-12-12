@@ -1,6 +1,6 @@
 export function ContactHero() {
   return (
-    <section className="relative flex min-h-[45vh] items-center overflow-hidden">
+    <section className="relative flex page-banner items-center overflow-hidden">
       {/* Background Video */}
       <video
         autoPlay

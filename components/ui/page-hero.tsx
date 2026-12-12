@@ -9,7 +9,7 @@ interface PageHeroProps {
 
 export function PageHero({ title, subtitle, description, className }: PageHeroProps) {
   return (
-    <section className={cn("relative flex min-h-[50vh] items-center justify-center overflow-hidden", className)}>
+    <section className={cn("relative flex page-banner items-center justify-center overflow-hidden", className)}>
       {/* Background Video */}
       <video
         autoPlay

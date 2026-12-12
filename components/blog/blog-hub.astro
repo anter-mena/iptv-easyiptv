@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "@/src/layouts/base-layout.astro";
 import { BLOG_EMPTY_TITLE } from "@/components/blog/listing-empty";
-import { PostGrid } from "@/components/blog/post-grid";
+import { COVER_SIZES, PostGrid } from "@/components/blog/post-grid";
 import { CTA } from "@/components/home/home-cta";
 import { JsonLd } from "@/components/seo/json-ld";
+import { imagePreload } from "@/components/ui/image";
 import { PageHero } from "@/components/ui/page-hero";
 import { BLOG_DESCRIPTION, BLOG_SECTION, getAllPosts } from "@/lib/blog";
 import type { Metadata } from "@/lib/metadata";
@@ -35,8 +36,9 @@ const metadata: Metadata = {
 const all = getAllPosts();
 const totalPages = pageCount(all.length);
 const posts = postsOnPage(all, page);
-// React preloaded the cover images of the listed posts (plain <img> tags) from <head>.
-const preloadImages = posts.flatMap((post) => (post.image ? [post.image] : []));
+// Only the first cover is above the fold on every screen size: preload just that
+// one, with the srcset/sizes its <img> uses.
+const preloadImages = posts[0]?.image ? [imagePreload({ src: posts[0].image, sizes: COVER_SIZES })] : [];
 ---
 
 <BaseLayout metadata={metadata} preloadImages={preloadImages}>

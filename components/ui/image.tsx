@@ -29,6 +29,12 @@ type ImageProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "h
   quality?: number
   /** Loading placeholder behind the image; defaults to on for everything but SVGs. */
   skeleton?: boolean
+  /**
+   * The page already preloads this image in <head> (imagePreload()). Wraps the
+   * <img> in a layout-neutral <picture>, which stops React's server renderer from
+   * emitting a second, duplicate <link rel="preload"> for it in the body.
+   */
+  preloaded?: boolean
 }
 
 const QUALITY = 75
@@ -90,6 +96,14 @@ export function getImageAttributes({
   }
 }
 
+/** A <link rel="preload"> for an image rendered with these props, matching the srcset the browser will pick from. */
+export type ImagePreload = { href: string; srcSet?: string; sizes?: string }
+
+export function imagePreload(props: { src: string; sizes?: string; quality?: number; width?: number }): ImagePreload {
+  const attrs = getImageAttributes(props)
+  return { href: attrs.src, srcSet: attrs.srcSet, sizes: attrs.sizes }
+}
+
 export default function Image({
   src,
   alt,
@@ -104,6 +118,7 @@ export default function Image({
   style,
   decoding = "async",
   skeleton,
+  preloaded = false,
   ...rest
 }: ImageProps) {
   const showSkeleton = skeleton ?? !src.split("?", 1)[0].endsWith(".svg")
@@ -117,7 +132,7 @@ export default function Image({
   )
   const attrs = getImageAttributes({ src, width: fill ? undefined : width, sizes, quality })
 
-  return (
+  const img = (
     <img
       alt={alt}
       {...rest}
@@ -133,4 +148,6 @@ export default function Image({
       src={attrs.src}
     />
   )
+
+  return preloaded ? <picture className="contents">{img}</picture> : img
 }

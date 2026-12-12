@@ -1,7 +1,7 @@
 
 export function AboutHero() {
   return (
-    <section className="relative flex min-h-[50vh] items-center overflow-hidden">
+    <section className="relative flex page-banner items-center overflow-hidden">
       {/* Background Video */}
       <video
         autoPlay
